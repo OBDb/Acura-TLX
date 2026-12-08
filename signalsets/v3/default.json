@@ -4,6 +4,7 @@
     { "hdr": "DA1E", "type": "transmission" },
     { "hdr": "DA26", "type": "tpms" },
     { "hdr": "DA28", "type": "abs" },
+    { "hdr": "DA2A", "type": "abs" },
     { "hdr": "DA60", "type": "cluster" }
   ],
   "commands": [
@@ -52,6 +53,19 @@
     {"id": "TLX_MISFIRE_4", "path": "ECU", "fmt": {"bix": 320, "len": 16, "max": 65535, "unit": "scalar" }, "name": "Misfire count, cylinder 4"},
     {"id": "TLX_MISFIRE_5", "path": "ECU", "fmt": {"bix": 336, "len": 16, "max": 65535, "unit": "scalar" }, "name": "Misfire count, cylinder 5"},
     {"id": "TLX_MISFIRE_6", "path": "ECU", "fmt": {"bix": 352, "len": 16, "max": 65535, "unit": "scalar" }, "name": "Misfire count, cylinder 6"}
+  ]},
+{ "hdr": "DA10", "rax": "10", "dbg": true, "cmd": {"22": "2665"}, "freq": 30,
+  "signals": [
+    {"id": "TLX_DRIVE_TM", "path": "Engine", "fmt": {"bix": 64, "len": 16, "max": 65535, "unit": "seconds" }, "name": "Drive time since engine start", "description": "Placed by position and range, not confirmed against a standard reading. It counts up one per second from engine start and returns to 0 when the engine restarts. Layout and readings from the Civic."}
+  ]},
+{ "hdr": "DA10", "rax": "10", "dbg": true, "cmd": {"22": "2681"}, "freq": 30,
+  "signals": [
+    {"id": "TLX_BAT_SNS_V", "path": "Electrical", "fmt": {"bix": 48, "len": 16, "max": 65.53, "div": 1000, "unit": "volts" }, "name": "Battery voltage at the battery sensor", "description": "Placed by position and range, not confirmed against a standard reading. Reads 14.4-14.6 V while charging, about 0.1 V below the engine computer's module voltage. Layout and readings from the Civic."}
+  ]},
+{ "hdr": "DA10", "rax": "10", "dbg": true, "cmd": {"22": "268E"}, "freq": 30,
+  "signals": [
+    {"id": "TLX_FUEL_PRESSURE_PF", "path": "Engine", "fmt": {"bix": 48, "len": 16, "max": 40000, "mul": 10, "unit": "kilopascal" }, "name": "Fuel pressure converted from PF sensor", "description": "Placed by position and range, not confirmed against a standard PID. First of the listed contents; reads 500-1130 counts on the 2023, 5.0-11.3 MPa at 10 kPa a count, the size of the fuel rail pressure Service 01 reads there (5040-5350 kPa, untimed). Layout and readings from the Pilot."},
+    {"id": "TLX_FUEL_PRESSURE_DI", "path": "Engine", "fmt": {"bix": 64, "len": 16, "max": 40000, "mul": 10, "unit": "kilopascal" }, "name": "Direct injection fuel pressure",         "description": "Placed by position and range, not confirmed against a standard PID. Second of the listed contents; within 20 counts of the PF reading in all six 2023 replies, so a second measure of the same rail. Layout and readings from the Pilot."}
   ]},
 { "hdr": "DA1D", "rax": "1D", "dbg": true, "cmd": {"22": "2201"}, "freq": 1,
   "signals": [
@@ -102,6 +116,13 @@
   "signals": [
     {"id": "TLX_BRK_P", "path": "Electrical", "fmt": {"bix": 56, "len": 16, "max": 120, "add": -25, "unit": "bars" }, "name": "Brake pressure"}
   ]},
+{ "hdr": "DA2A", "rax": "2A", "dbg": true, "cmd": {"22": "4201"}, "freq": 0.25,
+  "signals": [
+    {"id": "TLX_BRK_PED_STK",  "path": "Electrical", "fmt": {"bix": 88,  "len": 16, "max": 50,                     "div": 10,                "unit": "millimeters" }, "name": "Brake pedal stroke"},
+    {"id": "TLX_BRK_FLD_P",    "path": "Electrical", "fmt": {"bix": 168, "len": 16, "max": 5,                      "div": 100,               "unit": "unknown"     }, "name": "Brake fluid pressure"},
+    {"id": "TLX_MSTR_CYL_STK", "path": "Electrical", "fmt": {"bix": 232, "len": 16, "max": 3276.7, "min": -3276.8, "div": 10,  "sign": true, "unit": "millimeters" }, "name": "Master cylinder stroke"},
+    {"id": "TLX_SLV_CYL_STK",  "path": "Electrical", "fmt": {"bix": 248, "len": 16, "max": 6553.5,                 "div": 10,                "unit": "millimeters" }, "name": "Slave cylinder stroke"}
+  ]},
 { "hdr": "DA60", "rax": "60", "cmd": {"22": "7022"}, "freq": 30, "dbgfilter": { "years": [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024] },
   "signals": [
     {"id": "TLX_ODO_V3", "path": "Trips", "fmt": {"bix": 48, "len": 24, "max": 200000, "unit": "miles" }, "name": "Odometer, variation 3", "suggestedMetric": "odometer"}
@@ -121,6 +142,10 @@
 { "hdr": "DA60", "rax": "60", "cmd": {"22": "7029"}, "freq": 1, "dbgfilter": { "years": [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024] },
   "signals": [
     {"id": "TLX_FLV", "path": "Fuel", "fmt": {"bix": 96, "len": 16, "max": 655, "div": 100, "nullmax": 655, "unit": "liters" }, "name": "Fuel level", "suggestedMetric": "fuelTankLevel"}
+  ]},
+{ "hdr": "DA60", "rax": "60", "dbg": true, "cmd": {"22": "702A"}, "freq": 30,
+  "signals": [
+    {"id": "TLX_RANGE", "path": "Fuel", "fmt": {"bix": 96, "len": 16, "max": 2000, "unit": "kilometers" }, "name": "Estimated range", "description": "Placed by position and range, not confirmed against a standard PID. Tracks the fuel level read at DA60 22 7029 in proportion in timed 2019 replies (472, 470 and 469 km beside 50.6 to 50.3 L; 463 and 460 km beside 49.6 and 49.3 L), and reads 610-625 km on the 2023. Kilometers by magnitude. Layout and readings from the Pilot."}
   ]},
 { "hdr": "DA60", "rax": "60", "dbg": true, "cmd": {"22": "7060"}, "freq": 30,
   "signals": [
