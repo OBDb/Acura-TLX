@@ -28,8 +28,10 @@
   ]},
 { "hdr": "DA10", "rax": "10", "cmd": {"22": "2660"}, "freq": 5, "dbgfilter": { "years": [2016, 2017, 2018, 2019, 2022, 2023] },
   "signals": [
-    {"id": "TLX_ODO",   "path": "Trips",  "fmt": {"bix": 344, "len": 24, "max": 16777215, "nullmin": 0, "unit": "kilometers" }, "name": "Odometer",                "suggestedMetric": "odometer"},
-    {"id": "TLX_RUNTM", "path": "Clocks", "fmt": {"bix": 368, "len": 16, "max": 65535,                  "unit": "seconds"    }, "name": "Time since engine start", "description": "How long it's been since the engine started."}
+    {"id": "TLX_KNOCK_B36", "path": "ECU",    "fmt": {"bix": 288, "len": 8,  "max": 255,                    "unit": "scalar"     }, "name": "Knock-related byte 36",   "description": "Candidate. Rises and falls with the knock retard candidate on 22 2662 under load."},
+    {"id": "TLX_KNOCK_B38", "path": "ECU",    "fmt": {"bix": 304, "len": 8,  "max": 255,                    "unit": "scalar"     }, "name": "Knock-related byte 38",   "description": "Candidate. Follows the knock retard candidate on 22 2662, with more load dependence than byte 36."},
+    {"id": "TLX_ODO",       "path": "Trips",  "fmt": {"bix": 344, "len": 24, "max": 16777215, "nullmin": 0, "unit": "kilometers" }, "name": "Odometer",                "suggestedMetric": "odometer"},
+    {"id": "TLX_RUNTM",     "path": "Clocks", "fmt": {"bix": 368, "len": 16, "max": 65535,                  "unit": "seconds"    }, "name": "Time since engine start", "description": "How long it's been since the engine started."}
   ]},
 { "hdr": "DA10", "rax": "10", "cmd": {"22": "2661"}, "freq": 0.25, "dbgfilter": { "years": [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024] },
   "signals": [
@@ -37,8 +39,10 @@
   ]},
 { "hdr": "DA10", "rax": "10", "cmd": {"22": "2662"}, "freq": 0.25, "dbgfilter": { "years": [2016, 2017, 2018, 2019, 2022, 2023, 2024] },
   "signals": [
-    {"id": "TLX_KNOCK_CTRL", "path": "ECU",    "fmt": {"bix": 80,  "len": 8, "max": 2,   "mul": 2,   "div": 255, "unit": "scalar"  }, "name": "Knock control"},
-    {"id": "TLX_VTC_DUTY",   "path": "Engine", "fmt": {"bix": 224, "len": 8, "max": 100, "mul": 100, "div": 255, "unit": "percent" }, "name": "Variable valve timing duty"}
+    {"id": "TLX_KNOCK_RETARD", "path": "ECU",    "fmt": {"bix": 64,  "len": 8, "max": 255,                         "unit": "degrees" }, "name": "Knock retard",               "description": "Candidate, scale unconfirmed: should dip timing advance (PID 0E) when it rises."},
+    {"id": "TLX_KNOCK_CTRL",   "path": "ECU",    "fmt": {"bix": 80,  "len": 8, "max": 2,   "mul": 2,   "div": 255, "unit": "scalar"  }, "name": "Knock control"},
+    {"id": "TLX_KNOCK_B11",    "path": "ECU",    "fmt": {"bix": 88,  "len": 8, "max": 255,                         "unit": "scalar"  }, "name": "Knock-related byte 11",      "description": "Candidate. Moves slowly while driving; its link to knock control is unconfirmed."},
+    {"id": "TLX_VTC_DUTY",     "path": "Engine", "fmt": {"bix": 224, "len": 8, "max": 100, "mul": 100, "div": 255, "unit": "percent" }, "name": "Variable valve timing duty"}
   ]},
 { "hdr": "DA10", "rax": "10", "cmd": {"22": "2663"}, "freq": 1, "dbgfilter": { "years": [2016, 2017, 2018, 2019, 2022, 2023, 2024] },
   "signals": [
@@ -51,7 +55,7 @@
   ]},
 { "hdr": "DA1D", "rax": "1D", "dbg": true, "cmd": {"22": "2201"}, "freq": 1,
   "signals": [
-    {"id": "TLX_ATF_T_NEW", "path": "Engine", "fmt": {"bix": 208, "len": 8, "max": 215, "min": -40, "add": -40, "unit": "celsius" }, "name": "Transmission fluid temperature"}
+    {"id": "TLX_ATF_T_NEW", "path": "Engine", "fmt": {"bix": 208, "len": 8, "max": 215, "min": -40, "add": -40, "unit": "celsius" }, "name": "Transmission fluid temperature", "suggestedMetric": "transmissionFluidTemperature"}
   ]},
 { "hdr": "DA1D", "rax": "1D", "dbg": true, "cmd": {"22": "2203"}, "freq": 1,
   "signals": [
@@ -59,21 +63,21 @@
   ]},
 { "hdr": "DA1E", "rax": "1E", "cmd": {"22": "3083"}, "freq": 5, "dbgfilter": { "years": [2016, 2017, 2018, 2019], "from": 2021 },
   "signals": [
-    {"id": "TLX_ATF_T", "path": "Transmission", "fmt": {"bix": 112, "len": 8, "max": 200, "min": -40, "add": -40, "unit": "celsius" }, "name": "Transmission fluid temperature"}
+    {"id": "TLX_ATF_T", "path": "Transmission", "fmt": {"bix": 112, "len": 8, "max": 200, "min": -40, "add": -40, "unit": "celsius" }, "name": "Transmission fluid temperature", "suggestedMetric": "transmissionFluidTemperature"}
   ]},
 { "hdr": "DA1E", "rax": "1E", "cmd": {"22": "3086"}, "freq": 0.25, "filter": { "to": 2020 }, "dbgfilter": { "years": [2016, 2017, 2018, 2019] },
   "signals": [
-    {"id": "TLX_GEAR", "path": "Transmission", "name": "Transmission gear", "fmt": {"bix": 160, "len": 8, "map": {
+    {"id": "TLX_GEAR", "path": "Transmission", "name": "Transmission gear", "suggestedMetric": "gear", "fmt": {"bix": 160, "len": 8, "map": {
           "0":  { "description": "Park",    "value": "P" },
-          "1":  { "description": "Drive 1", "value": "D1" },
-          "2":  { "description": "Drive 2", "value": "D2" },
-          "3":  { "description": "Drive 3", "value": "D3" },
-          "4":  { "description": "Drive 4", "value": "D4" },
-          "5":  { "description": "Drive 5", "value": "D5" },
-          "6":  { "description": "Drive 6", "value": "D6" },
-          "7":  { "description": "Drive 7", "value": "D7" },
-          "8":  { "description": "Drive 8", "value": "D8" },
-          "9":  { "description": "Drive 9", "value": "D9" },
+          "1":  { "description": "Drive 1", "value": "1" },
+          "2":  { "description": "Drive 2", "value": "2" },
+          "3":  { "description": "Drive 3", "value": "3" },
+          "4":  { "description": "Drive 4", "value": "4" },
+          "5":  { "description": "Drive 5", "value": "5" },
+          "6":  { "description": "Drive 6", "value": "6" },
+          "7":  { "description": "Drive 7", "value": "7" },
+          "8":  { "description": "Drive 8", "value": "8" },
+          "9":  { "description": "Drive 9", "value": "9" },
           "14": { "description": "Neutral", "value": "N" },
           "15": { "description": "Reverse", "value": "R" }
         }}
@@ -85,10 +89,10 @@
     {"id": "TLX_TP_FL", "path": "Tires", "fmt": {"bix": 80,  "len": 16, "max": 65535,                            "unit": "kilopascal" }, "name": "Front left tire pressure",     "suggestedMetric": "frontLeftTirePressure"},
     {"id": "TLX_TP_RR", "path": "Tires", "fmt": {"bix": 96,  "len": 16, "max": 65535,                            "unit": "kilopascal" }, "name": "Rear right tire pressure",     "suggestedMetric": "rearRightTirePressure"},
     {"id": "TLX_TP_RL", "path": "Tires", "fmt": {"bix": 112, "len": 16, "max": 65535,                            "unit": "kilopascal" }, "name": "Rear left tire pressure",      "suggestedMetric": "rearLeftTirePressure"},
-    {"id": "TLX_TT_FR", "path": "Tires", "fmt": {"bix": 192, "len": 8,  "max": 127,   "min": -128, "sign": true, "unit": "celsius"    }, "name": "Front right tire temperature"},
-    {"id": "TLX_TT_FL", "path": "Tires", "fmt": {"bix": 200, "len": 8,  "max": 127,   "min": -128, "sign": true, "unit": "celsius"    }, "name": "Front left tire temperature"},
-    {"id": "TLX_TT_RR", "path": "Tires", "fmt": {"bix": 208, "len": 8,  "max": 127,   "min": -128, "sign": true, "unit": "celsius"    }, "name": "Rear right tire temperature"},
-    {"id": "TLX_TT_RL", "path": "Tires", "fmt": {"bix": 216, "len": 8,  "max": 127,   "min": -128, "sign": true, "unit": "celsius"    }, "name": "Rear left tire temperature"}
+    {"id": "TLX_TT_FR", "path": "Tires", "fmt": {"bix": 192, "len": 8,  "max": 127,   "min": -128, "sign": true, "unit": "celsius"    }, "name": "Front right tire temperature", "suggestedMetric": "frontRightTireTemperature"},
+    {"id": "TLX_TT_FL", "path": "Tires", "fmt": {"bix": 200, "len": 8,  "max": 127,   "min": -128, "sign": true, "unit": "celsius"    }, "name": "Front left tire temperature",  "suggestedMetric": "frontLeftTireTemperature"},
+    {"id": "TLX_TT_RR", "path": "Tires", "fmt": {"bix": 208, "len": 8,  "max": 127,   "min": -128, "sign": true, "unit": "celsius"    }, "name": "Rear right tire temperature",  "suggestedMetric": "rearRightTireTemperature"},
+    {"id": "TLX_TT_RL", "path": "Tires", "fmt": {"bix": 216, "len": 8,  "max": 127,   "min": -128, "sign": true, "unit": "celsius"    }, "name": "Rear left tire temperature",   "suggestedMetric": "rearLeftTireTemperature"}
   ]},
 { "hdr": "DA28", "rax": "28", "cmd": {"22": "4004"}, "freq": 0.25, "dbgfilter": { "to": 2024 },
   "signals": [
@@ -100,7 +104,7 @@
   ]},
 { "hdr": "DA60", "rax": "60", "cmd": {"22": "7022"}, "freq": 30, "dbgfilter": { "years": [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024] },
   "signals": [
-    {"id": "TLX_ODO_V3", "path": "Trips", "fmt": {"bix": 48, "len": 24, "max": 200000, "unit": "miles" }, "name": "Odometer, variation 3"}
+    {"id": "TLX_ODO_V3", "path": "Trips", "fmt": {"bix": 48, "len": 24, "max": 200000, "unit": "miles" }, "name": "Odometer, variation 3", "suggestedMetric": "odometer"}
   ]},
 { "hdr": "DA60", "rax": "60", "cmd": {"22": "7028"}, "freq": 5, "filter": { "to": 2020 }, "dbgfilter": { "years": [2016, 2017, 2018, 2019] },
   "signals": [

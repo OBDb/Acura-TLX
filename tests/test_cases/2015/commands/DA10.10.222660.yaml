@@ -1,6 +1,8 @@
 command_id: DA10.10.222660
 test_cases:
 - expected_values:
+    TLX_KNOCK_B36: 9
+    TLX_KNOCK_B38: 6
     TLX_ODO: 198042
     TLX_RUNTM: 49
   response: |-
@@ -14,6 +16,8 @@ test_cases:
     18DAF110279A003100030000
     18DAF1102800005555555555
 - expected_values:
+    TLX_KNOCK_B36: 6
+    TLX_KNOCK_B38: 4
     TLX_ODO: 198024
     TLX_RUNTM: 98
   response: |-
@@ -27,6 +31,8 @@ test_cases:
     18DAF1102788006200160000
     18DAF1102800005555555555
 - expected_values:
+    TLX_KNOCK_B36: 7
+    TLX_KNOCK_B38: 3
     TLX_ODO: 198023
     TLX_RUNTM: 31
   response: |-
@@ -40,6 +46,8 @@ test_cases:
     18DAF1102787001F00030000
     18DAF1102800005555555555
 - expected_values:
+    TLX_KNOCK_B36: 8
+    TLX_KNOCK_B38: 5
     TLX_ODO: 208751
     TLX_RUNTM: 147
   response: |-
@@ -53,6 +61,8 @@ test_cases:
     18DAF110276F0093004F0000
     18DAF1102800005555555555
 - expected_values:
+    TLX_KNOCK_B36: 13
+    TLX_KNOCK_B38: 9
     TLX_ODO: 188950
     TLX_RUNTM: 1394
   response: |-
@@ -66,6 +76,8 @@ test_cases:
     18DAF1102716057200370000
     18DAF1102800005555555555
 - expected_values:
+    TLX_KNOCK_B36: 13
+    TLX_KNOCK_B38: 11
     TLX_ODO: 188945
     TLX_RUNTM: 1208
   response: |-
@@ -79,6 +91,8 @@ test_cases:
     18DAF110271104B800600000
     18DAF1102800005555555555
 - expected_values:
+    TLX_KNOCK_B36: 14
+    TLX_KNOCK_B38: 11
     TLX_ODO: 188952
     TLX_RUNTM: 1456
   response: |-
@@ -92,6 +106,8 @@ test_cases:
     18DAF110271805B000050000
     18DAF1102800005555555555
 - expected_values:
+    TLX_KNOCK_B36: 18
+    TLX_KNOCK_B38: 15
     TLX_ODO: 188947
     TLX_RUNTM: 1270
   response: |-
@@ -105,6 +121,8 @@ test_cases:
     18DAF110271304F6002C0000
     18DAF1102800005555555555
 - expected_values:
+    TLX_KNOCK_B36: 6
+    TLX_KNOCK_B38: 4
     TLX_ODO: 188937
     TLX_RUNTM: 724
   response: |-
@@ -118,6 +136,8 @@ test_cases:
     18DAF110270902D4000A0000
     18DAF1102800005555555555
 - expected_values:
+    TLX_KNOCK_B36: 18
+    TLX_KNOCK_B38: 20
     TLX_ODO: 188940
     TLX_RUNTM: 914
   response: |-
@@ -131,6 +151,8 @@ test_cases:
     18DAF110270C039200280000
     18DAF1102800005555555555
 - expected_values:
+    TLX_KNOCK_B36: 4
+    TLX_KNOCK_B38: 3
     TLX_ODO: 198080
     TLX_RUNTM: 1516
   response: |-
@@ -144,6 +166,8 @@ test_cases:
     18DAF11027C005EC002D0000
     18DAF1102800005555555555
 - expected_values:
+    TLX_KNOCK_B36: 7
+    TLX_KNOCK_B38: 5
     TLX_ODO: 198023
     TLX_RUNTM: 551
   response: |-
@@ -157,6 +181,8 @@ test_cases:
     18DAF1102787022700160000
     18DAF1102800005555555555
 - expected_values:
+    TLX_KNOCK_B36: 7
+    TLX_KNOCK_B38: 6
     TLX_ODO: 209247
     TLX_RUNTM: 21899
   response: |-
@@ -170,6 +196,8 @@ test_cases:
     18DAF110275F558B00060000
     18DAF1102800005555555555
 - expected_values:
+    TLX_KNOCK_B36: 8
+    TLX_KNOCK_B38: 7
     TLX_ODO: 209139
     TLX_RUNTM: 17140
   response: |-
@@ -183,6 +211,8 @@ test_cases:
     18DAF11027F342F4005F0000
     18DAF1102800005555555555
 - expected_values:
+    TLX_KNOCK_B36: 0
+    TLX_KNOCK_B38: 0
     TLX_ODO: 198020
     TLX_RUNTM: 0
   response: |-
@@ -196,6 +226,8 @@ test_cases:
     18DAF1102784000000000000
     18DAF1102800005555555555
 - expected_values:
+    TLX_KNOCK_B36: 5
+    TLX_KNOCK_B38: 2
     TLX_ODO: 209151
     TLX_RUNTM: 17709
   response: |-
@@ -209,6 +241,8 @@ test_cases:
     18DAF11027FF452D00110000
     18DAF1102800005555555555
 - expected_values:
+    TLX_KNOCK_B36: 3
+    TLX_KNOCK_B38: 1
     TLX_ODO: 188958
     TLX_RUNTM: 1834
   response: |-
@@ -222,6 +256,8 @@ test_cases:
     18DAF110271E072A005B0000
     18DAF1102800005555555555
 - expected_values:
+    TLX_KNOCK_B36: 7
+    TLX_KNOCK_B38: 6
     TLX_ODO: 209113
     TLX_RUNTM: 16379
   response: |-
@@ -235,6 +271,8 @@ test_cases:
     18DAF11027D93FFB00640000
     18DAF1102800005555555555
 - expected_values:
+    TLX_KNOCK_B36: 11
+    TLX_KNOCK_B38: 9
     TLX_ODO: 209065
     TLX_RUNTM: 14859
   response: |-
@@ -248,6 +286,8 @@ test_cases:
     18DAF11027A93A0B00740000
     18DAF1102800005555555555
 - expected_values:
+    TLX_KNOCK_B36: 13
+    TLX_KNOCK_B38: 11
     TLX_ODO: 188957
     TLX_RUNTM: 1739
   response: |-
@@ -261,6 +301,8 @@ test_cases:
     18DAF110271D06CB00F00000
     18DAF1102800005555555555
 - expected_values:
+    TLX_KNOCK_B36: 15
+    TLX_KNOCK_B38: 10
     TLX_ODO: 209302
     TLX_RUNTM: 2205
   response: |-
@@ -274,6 +316,8 @@ test_cases:
     18DAF1102796089D00450000
     18DAF1102800005555555555
 - expected_values:
+    TLX_KNOCK_B36: 11
+    TLX_KNOCK_B38: 9
     TLX_ODO: 206010
     TLX_RUNTM: 2943
   response: |-
@@ -287,6 +331,8 @@ test_cases:
     18DAF11027BA0B7F00450000
     18DAF1102800005555555555
 - expected_values:
+    TLX_KNOCK_B36: 9
+    TLX_KNOCK_B38: 7
     TLX_ODO: 189227
     TLX_RUNTM: 78
   response: |-
@@ -300,6 +346,8 @@ test_cases:
     18DAF110272B004E00020000
     18DAF1102800005555555555
 - expected_values:
+    TLX_KNOCK_B36: 5
+    TLX_KNOCK_B38: 3
     TLX_ODO: 189372
     TLX_RUNTM: 154
   response: |-
@@ -313,6 +361,8 @@ test_cases:
     18DAF11027BC009A00020000
     18DAF1102800005555555555
 - expected_values:
+    TLX_KNOCK_B36: 25
+    TLX_KNOCK_B38: 106
     TLX_ODO: 195666
     TLX_RUNTM: 594
   response: |-
@@ -326,6 +376,8 @@ test_cases:
     18DAF1102752025200040000
     18DAF1102800005555555555
 - expected_values:
+    TLX_KNOCK_B36: 4
+    TLX_KNOCK_B38: 3
     TLX_ODO: 196360
     TLX_RUNTM: 1402
   response: |-
@@ -339,6 +391,8 @@ test_cases:
     18DAF1102708057A00440000
     18DAF1102800005555555555
 - expected_values:
+    TLX_KNOCK_B36: 5
+    TLX_KNOCK_B38: 3
     TLX_ODO: 196706
     TLX_RUNTM: 161
   response: |-
@@ -352,6 +406,8 @@ test_cases:
     18DAF110276200A100120000
     18DAF1102800005555555555
 - expected_values:
+    TLX_KNOCK_B36: 27
+    TLX_KNOCK_B38: 87
     TLX_ODO: 187558
     TLX_RUNTM: 460
   response: |-
@@ -365,6 +421,8 @@ test_cases:
     18DAF11027A601CC00C70000
     18DAF1102800005555555555
 - expected_values:
+    TLX_KNOCK_B36: 9
+    TLX_KNOCK_B38: 8
     TLX_ODO: 188904
     TLX_RUNTM: 96
   response: |-
@@ -378,6 +436,8 @@ test_cases:
     18DAF11027E8006000040000
     18DAF1102800005555555555
 - expected_values:
+    TLX_KNOCK_B36: 8
+    TLX_KNOCK_B38: 6
     TLX_ODO: 211442
     TLX_RUNTM: 1053
   response: |-
@@ -391,6 +451,8 @@ test_cases:
     18DAF11027F2041D00390000
     18DAF1102800005555555555
 - expected_values:
+    TLX_KNOCK_B36: 7
+    TLX_KNOCK_B38: 2
     TLX_ODO: 205683
     TLX_RUNTM: 2556
   response: |-
@@ -404,6 +466,8 @@ test_cases:
     18DAF110277309FC00620000
     18DAF1102800005555555555
 - expected_values:
+    TLX_KNOCK_B36: 4
+    TLX_KNOCK_B38: 3
     TLX_ODO: 206129
     TLX_RUNTM: 1932
   response: |-

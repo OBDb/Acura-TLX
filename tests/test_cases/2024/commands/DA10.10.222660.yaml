@@ -1,6 +1,8 @@
 command_id: DA10.10.222660
 test_cases:
 - expected_values:
+    TLX_KNOCK_B36: 17
+    TLX_KNOCK_B38: 10
     TLX_ODO: 29585
     TLX_RUNTM: 1231
   response: |-
@@ -14,6 +16,8 @@ test_cases:
     18DAF110279104CF05330000
     18DAF1102800005555555555
 - expected_values:
+    TLX_KNOCK_B36: 4
+    TLX_KNOCK_B38: 1
     TLX_ODO: 29585
     TLX_RUNTM: 1237
   response: |-
@@ -27,6 +31,8 @@ test_cases:
     18DAF110279104D5053B0000
     18DAF1102800005555555555
 - expected_values:
+    TLX_KNOCK_B36: 4
+    TLX_KNOCK_B38: 2
     TLX_ODO: 29585
     TLX_RUNTM: 1267
   response: |-
@@ -40,6 +46,8 @@ test_cases:
     18DAF110279104F3055B0000
     18DAF1102800005555555555
 - expected_values:
+    TLX_KNOCK_B36: 4
+    TLX_KNOCK_B38: 2
     TLX_ODO: 29586
     TLX_RUNTM: 1297
   response: |-
@@ -53,6 +61,8 @@ test_cases:
     18DAF1102792051105900000
     18DAF1102800005555555555
 - expected_values:
+    TLX_KNOCK_B36: 3
+    TLX_KNOCK_B38: 1
     TLX_ODO: 29587
     TLX_RUNTM: 1357
   response: |-
@@ -66,6 +76,8 @@ test_cases:
     18DAF1102793054D05EE0000
     18DAF1102800005555555555
 - expected_values:
+    TLX_KNOCK_B36: 4
+    TLX_KNOCK_B38: 1
     TLX_ODO: 29586
     TLX_RUNTM: 1327
   response: |-
@@ -79,6 +91,8 @@ test_cases:
     18DAF1102792052F05C10000
     18DAF1102800005555555555
 - expected_values:
+    TLX_KNOCK_B36: 4
+    TLX_KNOCK_B38: 1
     TLX_ODO: 29598
     TLX_RUNTM: 2563
   response: |-
@@ -92,6 +106,8 @@ test_cases:
     18DAF110279E0A030A600000
     18DAF1102800005555555555
 - expected_values:
+    TLX_KNOCK_B36: 4
+    TLX_KNOCK_B38: 1
     TLX_ODO: 29628
     TLX_RUNTM: 3768
   response: |-
@@ -105,6 +121,8 @@ test_cases:
     18DAF11027BC0EB815F80000
     18DAF1102800005555555555
 - expected_values:
+    TLX_KNOCK_B36: 4
+    TLX_KNOCK_B38: 0
     TLX_ODO: 29646
     TLX_RUNTM: 4817
   response: |-
@@ -118,6 +136,8 @@ test_cases:
     18DAF11027CE12D11D3A0000
     18DAF1102800005555555555
 - expected_values:
+    TLX_KNOCK_B36: 4
+    TLX_KNOCK_B38: 1
     TLX_ODO: 29646
     TLX_RUNTM: 4847
   response: |-
